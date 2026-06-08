@@ -1,0 +1,337 @@
+# Chuyển đổi dạng ngang-dọc
+direction: right
+
+# --- 0. STYLES ---
+style: {
+  opacity: 0.0
+  fill: transparent
+}
+
+# --- 1. SETTINGS ---
+classes: {
+  entity: {
+    shape: rectangle
+    style: {border-radius: 10; fill: "#FFFFFF"; stroke: "#333333"}
+  }
+  rel: {
+    shape: diamond
+    style: {fill: "#F2F2F7"; stroke: "#8E8E93"}
+  }
+  attr: {
+    shape: oval
+    style: {fill: "#F0F8FF"; stroke: "#4682B4"; stroke-width: 1}
+  }
+  attr_pri: {
+    shape: oval
+    style: {
+      fill: "#F0F8FF"
+      stroke: "#0d95de"
+      stroke-width: 1
+      underline: true
+    }
+  }
+}
+
+# --- 2. ENTITIES ---
+ADMINS: {class: entity; label: "ADMINS"}
+admin_id: {class: attr_pri; label: "ID Admin"}
+admin_email: {class: attr; label: "Email"}
+admin_password: {class: attr; label: "Mật Khẩu"}
+admin_full_name: {class: attr; label: "Tên Đầy Đủ"}
+admin_status: {class: attr; label: "Trạng Thái"}
+# admin_created_at: {class: attr; label: "created_at"; width: 110}
+# admin_updated_at: {class: attr; label: "updated_at"; width: 110}
+
+ADMINS -- admin_id: {style: {stroke: "#0d95de"; stroke-width: 1}}
+ADMINS -- admin_email: {style: {stroke: "#4682B4"; stroke-width: 1}}
+ADMINS -- admin_password: {style: {stroke: "#4682B4"; stroke-width: 1}}
+ADMINS -- admin_full_name: {style: {stroke: "#4682B4"; stroke-width: 1}}
+ADMINS -- admin_status: {style: {stroke: "#4682B4"; stroke-width: 1}}
+# ADMINS -- admin_created_at
+# ADMINS -- admin_updated_at
+
+DATPHONG: {class: entity; label: "DATPHONG"}
+datphong_id: {class: attr_pri; label: "ID Đặt Phòng"}
+# datphong_user_id: {class: attr; label: "user_id"}
+# datphong_voucher_id: {class: attr; label: "voucher_id"}
+datphong_check_in: {class: attr; label: "Ngày Nhận Phòng"}
+datphong_check_out: {class: attr; label: "Ngày Trả Phòng"}
+datphong_trang_thai: {class: attr; label: "Trạng Thái"}
+# datphong_created_at: {class: attr; label: "created_at"; width: 110}
+
+DATPHONG -- datphong_id: {style: {stroke: "#0d95de"; stroke-width: 1}}
+# DATPHONG -- datphong_user_id
+# DATPHONG -- datphong_voucher_id
+DATPHONG -- datphong_check_in: {style: {stroke: "#4682B4"; stroke-width: 1}}
+DATPHONG -- datphong_check_out: {style: {stroke: "#4682B4"; stroke-width: 1}}
+DATPHONG -- datphong_trang_thai: {style: {stroke: "#4682B4"; stroke-width: 1}}
+# DATPHONG -- datphong_created_at
+
+DICHVU: {class: entity; label: "DICHVU"}
+dichvu_id: {class: attr_pri; label: "ID Dịch Vụ"}
+dichvu_ten_dich_vu: {class: attr; label: "Tên Dịch Vụ"}
+dichvu_don_gia: {class: attr; label: "Đơn Giá"}
+dichvu_don_vi_tinh: {class: attr; label: "Đơn Vị Tính"}
+dichvu_trang_thai: {class: attr; label: "Trạng Thái"}
+# dichvu_created_at: {class: attr; label: "created_at"}
+# dichvu_updated_at: {class: attr; label: "updated_at"}
+
+DICHVU -- dichvu_id: {style: {stroke: "#0d95de"; stroke-width: 1}}
+DICHVU -- dichvu_ten_dich_vu: {style: {stroke: "#4682B4"; stroke-width: 1}}
+DICHVU -- dichvu_don_gia: {style: {stroke: "#4682B4"; stroke-width: 1}}
+DICHVU -- dichvu_don_vi_tinh: {style: {stroke: "#4682B4"; stroke-width: 1}}
+DICHVU -- dichvu_trang_thai: {style: {stroke: "#4682B4"; stroke-width: 1}}
+# DICHVU -- dichvu_created_at
+# DICHVU -- dichvu_updated_at
+
+LOAIPHONG: {class: entity; label: "LOAIPHONG"}
+loaiphong_id: {class: attr_pri; label: "ID Loại Phòng"}
+loaiphong_ten_loai: {class: attr; label: "Tên Loại Phòng"}
+loaiphong_gia_co_ban: {class: attr; label: "Giá Cơ Bản"; width: 110}
+loaiphong_mo_ta: {class: attr; label: "Mô Tả"}
+loaiphong_suc_chua: {class: attr; label: "Sức Chứa"}
+
+LOAIPHONG -- loaiphong_id: {style: {stroke: "#0d95de"; stroke-width: 1}}
+LOAIPHONG -- loaiphong_ten_loai: {style: {stroke: "#4682B4"; stroke-width: 1}}
+LOAIPHONG -- loaiphong_gia_co_ban: {style: {stroke: "#4682B4"; stroke-width: 1}}
+LOAIPHONG -- loaiphong_mo_ta: {style: {stroke: "#4682B4"; stroke-width: 1}}
+LOAIPHONG -- loaiphong_suc_chua: {style: {stroke: "#4682B4"; stroke-width: 1}}
+
+PAYMENTS: {class: entity; label: "PAYMENTS"}
+payments_id: {class: attr_pri; label: "ID Thanh Toán"}
+# payments_booking_id: {class: attr_foreign_key; label: "booking_id"}
+# payments_user_id: {class: attr_foreign_key; label: "user_id"}
+payments_so_tien: {class: attr; label: "Số Tiền"}
+payments_phuong_thuc: {class: attr; label: "Phương Thức Thanh Toán"}
+payments_trang_thai: {class: attr; label: "Trạng Thái"}
+# payments_created_at: {class: attr; label: "created_at"; width: 110}
+
+PAYMENTS -- payments_id: {style: {stroke: "#0d95de"; stroke-width: 1}}
+# PAYMENTS -- payments_booking_id: {style: {stroke-width: 1; stroke: orange}}
+# PAYMENTS -- payments_user_id: {style: {stroke-width: 1; stroke: orange}}
+PAYMENTS -- payments_so_tien: {style: {stroke: "#4682B4"; stroke-width: 1}}
+PAYMENTS -- payments_phuong_thuc: {style: {stroke: "#4682B4"; stroke-width: 1}}
+PAYMENTS -- payments_trang_thai: {style: {stroke: "#4682B4"; stroke-width: 1}}
+# PAYMENTS -- payments_created_at
+
+PERMISSIONS: {class: entity; label: "PERMISSIONS"}
+permissions_id: {class: attr_pri; label: "ID Quyền Hạn"}
+permissions_code: {class: attr; label: "Mã Quyền Hạn"}
+permissions_description: {class: attr; label: "Miêu Tả"}
+
+PERMISSIONS -- permissions_id: {style: {stroke: "#0d95de"; stroke-width: 1}}
+PERMISSIONS -- permissions_code: {style: {stroke: "#4682B4"; stroke-width: 1}}
+PERMISSIONS -- permissions_description: {style: {stroke: "#4682B4"; stroke-width: 1}}
+
+PHONG: {class: entity; label: "PHONG"}
+phong_id: {class: attr_pri; label: "ID Phòng"}
+phong_so_phong: {class: attr; label: "Số Phòng"}
+# phong_loai_phong_id: {class: attr_foreign_key; label: "loai_phong_id"; width: 120}
+phong_trang_thai: {class: attr; label: "Trạng Thái"}
+
+PHONG -- phong_id: {style: {stroke: "#0d95de"; stroke-width: 1}}
+PHONG -- phong_so_phong: {style: {stroke: "#4682B4"; stroke-width: 1}}
+# PHONG -- phong_loai_phong_id: {style: {stroke-width: 1; stroke: orange}}
+PHONG -- phong_trang_thai: {style: {stroke: "#4682B4"; stroke-width: 1}}
+
+REFUNDS: {class: entity; label: "REFUNDS"}
+refunds_id: {class: attr_pri; label: "ID Hoàn Tiền"}
+# refunds_payment_id: {class: attr_foreign_key; label: "payment_id"; width: 120}
+refunds_so_tien_hoan: {class: attr; label: "Số Tiền Hoàn"}
+refunds_trang_thai: {class: attr; label: "Trạng Thái"}
+refunds_ly_do: {class: attr; label: "Lý Do"}
+# refunds_requested_by: {class: attr_foreign_key; label: "requested_by"; width: 120}
+# refunds_approved_by: {class: attr_foreign_key; label: "approved_by"; width: 120}
+# refunds_created_at: {class: attr; label: "created_at"; width: 110}
+# refunds_updated_at: {class: attr; label: "updated_at"; width: 110}
+
+REFUNDS -- refunds_id: {style: {stroke: "#0d95de"; stroke-width: 1}}
+# REFUNDS -- refunds_payment_id: {style: {stroke-width: 1; stroke: orange}}
+REFUNDS -- refunds_so_tien_hoan: {style: {stroke: "#4682B4"; stroke-width: 1}}
+REFUNDS -- refunds_trang_thai: {style: {stroke: "#4682B4"; stroke-width: 1}}
+REFUNDS -- refunds_ly_do: {style: {stroke: "#4682B4"; stroke-width: 1}}
+# REFUNDS -- refunds_requested_by: {style: {stroke-width: 1; stroke: orange}}
+# REFUNDS -- refunds_approved_by: {style: {stroke-width: 1; stroke: orange}}
+# REFUNDS -- refunds_created_at
+# REFUNDS -- refunds_updated_at
+
+REVIEWS: {class: entity; label: "REVIEWS"}
+reviews_id: {class: attr_pri; label: "ID Đánh Giá"}
+# reviews_user_id: {class: attr_foreign_key; label: "user_id"; width: 120}
+# reviews_phong_id: {class: attr_foreign_key; label: "phong_id"; width: 120}
+# reviews_datphong_id: {class: attr_foreign_key; label: "datphong_id"; width: 120}
+reviews_so_sao: {class: attr; label: "Số Sao"}
+reviews_binh_luan: {class: attr; label: "Bình Luận"}
+reviews_ngay_danh_gia: {class: attr; label: "Ngày Đánh Giá"}
+reviews_trang_thai: {class: attr; label: "Trạng Thái"}
+# reviews_created_at: {class: attr; label: "created_at"; width: 110}
+# reviews_updated_at: {class: attr; label: "updated_at"; width: 110}
+
+REVIEWS -- reviews_id: {style: {stroke: "#0d95de"; stroke-width: 1}}
+# REVIEWS -- reviews_user_id: {style: {stroke-width: 1; stroke: orange}}
+# REVIEWS -- reviews_phong_id: {style: {stroke-width: 1; stroke: orange}}
+# REVIEWS -- reviews_datphong_id: {style: {stroke-width: 1; stroke: orange}}
+REVIEWS -- reviews_so_sao: {style: {stroke: "#4682B4"; stroke-width: 1}}
+REVIEWS -- reviews_binh_luan: {style: {stroke: "#4682B4"; stroke-width: 1}}
+REVIEWS -- reviews_ngay_danh_gia: {style: {stroke: "#4682B4"; stroke-width: 1}}
+REVIEWS -- reviews_trang_thai: {style: {stroke: "#4682B4"; stroke-width: 1}}
+# REVIEWS -- reviews_created_at
+# REVIEWS -- reviews_updated_at
+
+ROLES: {class: entity; label: "ROLES"}
+roles_id: {class: attr_pri; label: "ID Vai Trò"}
+roles_code: {class: attr; label: "Mã Vai Trò"}
+roles_name: {class: attr; label: "Tên Vai Trò"}
+roles_description: {class: attr; label: "Mô Tả"}
+
+ROLES -- roles_id: {style: {stroke: "#0d95de"; stroke-width: 1}}
+ROLES -- roles_code: {style: {stroke: "#4682B4"; stroke-width: 1}}
+ROLES -- roles_name: {style: {stroke: "#4682B4"; stroke-width: 1}}
+ROLES -- roles_description: {style: {stroke: "#4682B4"; stroke-width: 1}}
+
+USERS: {class: entity; label: "USERS"}
+users_id: {class: attr_pri; label: "ID Người Dùng"}
+users_email: {class: attr; label: "Email"}
+users_password_hash: {class: attr; label: "Mật Khẩu"}
+users_phone: {class: attr; label: "Số Điện Thoại"}
+users_full_name: {class: attr; label: "Tên Đầy Đủ"}
+users_status: {class: attr; label: "Trạng Thái"}
+# users_created_at: {class: attr; label: "created_at"; width: 110}
+# users_updated_at: {class: attr; label: "updated_at"; width: 110}
+
+USERS -- users_id: {style: {stroke: "#0d95de"; stroke-width: 1}}
+USERS -- users_email: {style: {stroke: "#4682B4"; stroke-width: 1}}
+USERS -- users_password_hash: {style: {stroke: "#4682B4"; stroke-width: 1}}
+USERS -- users_full_name: {style: {stroke: "#4682B4"; stroke-width: 1}}
+USERS -- users_phone: {style: {stroke: "#4682B4"; stroke-width: 1}}
+USERS -- users_status: {style: {stroke: "#4682B4"; stroke-width: 1}}
+# USERS -- users_created_at
+# USERS -- users_updated_at
+
+VOUCHERS: {class: entity; label: "VOUCHERS"}
+vouchers_id: {class: attr_pri; label: "ID Voucher"}
+vouchers_ma_code: {class: attr; label: "Mã Voucher"}
+vouchers_phan_tram_giam: {class: attr; label: "Phần Trăm Giảm"}
+vouchers_ngay_het_han: {class: attr; label: "Ngày Hết Hạn"}
+vouchers_so_tien_toi_thieu: {class: attr; label: "Số Tiền Tối Thiếu"}
+vouchers_so_lan_toi_da: {class: attr; label: "Số Lần Tối Đa"}
+vouchers_so_lan_da_dung: {class: attr; label: "Số Lần Đã Dùng"}
+vouchers_trang_thai: {class: attr; label: "Trạng Thái"}
+# vouchers_created_at: {class: attr; label: "created_at"; width: 110}
+# vouchers_updated_at: {class: attr; label: "updated_at"; width: 110}
+
+VOUCHERS -- vouchers_id: {style: {stroke: "#0d95de"; stroke-width: 1}}
+VOUCHERS -- vouchers_ma_code: {style: {stroke: "#4682B4"; stroke-width: 1}}
+VOUCHERS -- vouchers_phan_tram_giam: {style: {stroke: "#4682B4"; stroke-width: 1}}
+VOUCHERS -- vouchers_ngay_het_han: {style: {stroke: "#4682B4"; stroke-width: 1}}
+VOUCHERS -- vouchers_so_tien_toi_thieu: {style: {stroke: "#4682B4"; stroke-width: 1}}
+VOUCHERS -- vouchers_so_lan_toi_da: {style: {stroke: "#4682B4"; stroke-width: 1}}
+VOUCHERS -- vouchers_so_lan_da_dung: {style: {stroke: "#4682B4"; stroke-width: 1}}
+VOUCHERS -- vouchers_trang_thai: {style: {stroke: "#4682B4"; stroke-width: 1}}
+# VOUCHERS -- vouchers_created_at
+# VOUCHERS -- vouchers_updated_at
+
+# --- 3. RELATIONSHIPS ---
+# ngôn ngữ "tự nhiên"
+
+# ADMINS -> REFUNDS: duyệt (1-n)
+# Admins có thể duyệt tối thiểu 0 và tối đa n lần hoàn tiền.
+# Một hoàn tiền có và chỉ có 1 admin duyệt.
+admins_refunds: {class: rel; label: "duyệt"}
+ADMINS -- admins_refunds: (0, n)
+admins_refunds -- REFUNDS: (1, 1)
+
+# ADMINS -> ROLES: được cấp (n-n)
+# n - n: viền cam
+# Một admin phải có tối thiểu 1 và tối đa n role được gán.
+# Một role có tối thiểu 0 và tối đa n admin được gán.
+admins_roles: {class: rel; label: "được cấp"; style: {stroke: orange}}
+ADMINS -- admins_roles: (1, n)
+admins_roles -- ROLES: (0, n)
+
+# DATPHONG -> DICHVU: sử dụng (n-n)
+# Một đơn đặt phòng có thể có tối thiểu 0 và tối đa n dịch vụ đi kèm.
+# Một dịch vụ đi kèm có thể được sử dụng tối thiểu 0 và tối đa n đơn đặt phòng.
+datphong_dichvu: {class: rel; label: "sử dụng"; style: {stroke: orange}}
+DATPHONG -- datphong_dichvu: (0, n)
+datphong_dichvu -- DICHVU: (0, n)
+
+# DATPHONG -> PAYMENTS: được (1-n)
+# Một đơn đặt phòng có tối thiểu 0 và tối đa n thanh toán.
+# Một thanh toán có và chỉ có 1 đơn đặt phòng.
+datphong_payments: {class: rel; label: "được"}
+DATPHONG -- datphong_payments: (0, n)
+datphong_payments -- PAYMENTS: (1, 1)
+
+# DATPHONG -> PHONG: bao gồm (1-n)
+# Một đơn đặt phòng có tối thiểu 1 và tối đa n phòng.
+# Một phòng có tối thiểu 0 và tối đa n đơn đặt phòng.
+datphong_phong: {class: rel; label: "bao gồm"; style: {stroke: orange}}
+DATPHONG -- datphong_phong: (1, n)
+datphong_phong -- PHONG: (0, n)
+
+# DATPHONG -> REVIEWS: được (1-1)
+# Một đơn đặt phòng có tối thiểu 0 và tối đa 1 đánh giá.
+# Một đánh giá thuộc và chỉ thuộc 1 đơn đặt phòng.
+datphong_reviews: {class: rel; label: "được"}
+DATPHONG -- datphong_reviews: (0, 1)
+datphong_reviews -- REVIEWS: (1, 1)
+
+# LOAIPHONG <- PHONG: thuộc
+# Một loại phòng có tối thiểu 0 và tối đa n phòng.
+# Một phòng thuộc và chỉ thuộc 1 loại phòng.
+loaiphong_phong: {class: rel; label: "bao gồm"}
+LOAIPHONG -- loaiphong_phong: (0, n)
+loaiphong_phong -- PHONG: (1, 1)
+
+# PAYMENTS -> REFUNDS: được
+# Một thanh toán có tối thiểu 0 và tối đa n hoàn tiền.
+# Một hoàn tiền được và chỉ được tạo từ 1 thanh toán.
+payments_refunds: {class: rel; label: "được"}
+PAYMENTS -- payments_refunds: (0, n)
+payments_refunds -- REFUNDS: (1, 1)
+
+# ROLES -> PERMISSIONS: có gán (n-n)
+# Một vai trò có tối thiểu 0 và tối đa n quyền hạn.
+# Một quyền hạn có tối thiểu 0 và tối đa n vai trò.
+roles_permissions: {class: rel; label: "có gán"; style: {stroke: orange}}
+ROLES -- roles_permissions: (0, n)
+roles_permissions -- PERMISSIONS: (0, n)
+
+# USERS -> DATPHONG: thực hiện (1-n)
+# Một user có tối thiểu 0, và tối đa n đặt phòng
+# Một đặt phòng có và chỉ có 1 user
+users_datphong: {class: rel; label: "thực hiện"}
+USERS -- users_datphong: (0, n)
+users_datphong -- DATPHONG: (1, 1)
+
+# USERS -> PAYMENTS: thực hiện (1-n)
+# Một user có tối thiểu 0, và tối đa n thanh toán.
+# Một thanh toán có và chỉ có 1 user
+users_payment: {class: rel; label: "thực hiện"}
+USERS -- users_payment: (0, n)
+users_payment -- PAYMENTS: (1, 1)
+
+# USERS -> REFUNDS: yêu cầu (1-n)
+# Một user có tối thiểu 0, và tối đa n yêu cầu hoàn tiền.
+# Một yêu cầu hoàn tiền có và chỉ có 1 user.
+users_refunds: {class: rel; label: "yêu cầu"}
+USERS -- users_refunds: (0, n)
+users_refunds -- REFUNDS: (1, 1)
+
+# USERS -> REVIEWS: viết (1-n)
+# Một user có tối thiểu 0, và tối đa n đánh giá.
+# Một đánh giá có tối thiểu 1 tối đa 1 user.
+users_reviews: {class: rel; label: "viết"}
+USERS -- users_reviews: (0, n)
+users_reviews -- REVIEWS: (1, 1)
+
+# VOUCHERS -> DATPHONG: áp dụng (1-n)
+# Một mã giảm giá có tối thiểu 0, và tối đa n đơn đặt phòng.
+# Một đơn đặt phòng có tối thiểu 0, và tối đa 1 mã giảm giá áp dụng.
+vouchers_datphong: {class: rel; label: "áp dụng"}
+VOUCHERS -- vouchers_datphong: (0, n)
+vouchers_datphong -- DATPHONG: (0, 1)
+
+# 4. Bảng Số
+# Tách riêng cho dễ cập nhật và quản lý.
