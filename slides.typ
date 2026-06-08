@@ -1,31 +1,35 @@
-#import "template/libslides.typ": *
-#import "config/metadata.typ": *
-#import "@preview/numbly:0.1.0": numbly
+// slides.typ — Presentation entry point
+// Edit this file for each new presentation.
+//
+// Compile:  typst compile slides.typ --font-path fonts/
+// Watch:    typst watch  slides.typ --font-path fonts/
 
+#import "theme.typ": *
+
+// ─── Metadata ─────────────────────────────────────────────────────────────────
 #show: presentation.with(
-  title: data.assignment.title,
-  subtitle: data.assignment.subtitle,
-  author: data.author.name,
-  date: data.assignment.date,
-  institution: data.course.name,
+  title: [BÁO CÁO ĐỒ ÁN],
+  subtitle: [HỆ THỐNG QUẢN LÝ ĐẶT PHÒNG],
+  author: [NHÓM 02],
+  date: "Tháng 01, 2026",
+  institution: [TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN],
+  // To change the accent colour:
+  // config-colors(
+  //   primary: rgb("#005bac"),
+  //   primary-light: rgb("#2171cc"),
+  //   primary-lightest: rgb("#eef4fb"),
+  // ),
 )
 
-// MARK: - Title Slide
+// ─── Slides ───────────────────────────────────────────────────────────────────
 #title-slide()
 
-// Unordered List of Content
-// #outline-slide()
-
-// MARK: - Nội Dung Chính
-#include "content/contents.typ"
 #include "content/outline.typ"
 
-// MARK: - Kết Thúc
-
-// = Q&A
-
-// #focus-slide[
-//   #smallcaps(lorem(10))
-// ]
-
-// #ending-slide(title: [Thank You!])[Questions?]
+// = Section One
+//
+// == Slide Title
+//
+// Content goes here.
+//
+// #focus-slide[Xin Cảm Ơn!]
