@@ -1,5 +1,7 @@
 // All theme files and fonts are embedded at compile time.
-// Source paths are relative to this file (src/embed.rs), so ../../ == uit-slides/.
+// Source paths are relative to this file (src/embed.rs):
+//   ../../          == uit-slides/
+//   ../../slides/   == uit-slides/slides/  (Typst project root)
 
 // ─── Theme ────────────────────────────────────────────────────────────────────
 
@@ -10,7 +12,7 @@ pub struct Theme {
 
 pub const THEMES: &[Theme] = &[Theme {
     name: "aqua",
-    theme_typ: include_str!("../../theme.typ"),
+    theme_typ: include_str!("../../slides/theme.typ"),
 }];
 
 pub fn theme_by_name(name: &str) -> Option<&'static Theme> {
@@ -32,7 +34,7 @@ macro_rules! font {
     ($filename:expr) => {
         EmbeddedFont {
             filename: $filename,
-            data: include_bytes!(concat!("../../fonts/", $filename)),
+            data: include_bytes!(concat!("../../slides/fonts/", $filename)),
         }
     };
 }
